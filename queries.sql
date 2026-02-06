@@ -60,3 +60,45 @@ FROM employees e
 INNER JOIN departments d
 ON e.department_id = d.department_id
 WHERE e.salary > 70000;
+-- ============================
+-- GROUP BY & Salary Analytics
+-- ============================
+
+-- Employee count & average salary per department
+SELECT 
+    d.department_name,
+    COUNT(e.employee_id) AS employee_count,
+    AVG(e.salary) AS average_salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name;
+
+-- Total salary cost per department
+SELECT 
+    d.department_name,
+    SUM(e.salary) AS total_salary_cost
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name;
+
+-- Highest & lowest salary per department
+SELECT 
+    d.department_name,
+    MAX(e.salary) AS highest_salary,
+    MIN(e.salary) AS lowest_salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name;
+
+-- Departments with average salary > 70k
+SELECT 
+    d.department_name,
+    AVG(e.salary) AS avg_salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name
+HAVING AVG(e.salary) > 70000;
